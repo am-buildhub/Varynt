@@ -1,31 +1,62 @@
+
 @import "tailwindcss";
 
 @theme {
   --font-sans: "Inter Variable", system-ui, sans-serif;
   --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+
+  /* Surfaces & Borders */
+  --color-background: #0b0f17;
+  --color-surface: #111827;
+  --color-surface-elevated: #1e293b;
+  --color-border: #263244;
+
+  /* Brand & Accents */
+  --color-primary: #1e293b;
+  --color-primary-hover: #273549;
+  --color-primary-foreground: #f8fafc;
+
+  --color-secondary: #475569;
+  --color-secondary-hover: #526278;
+  --color-secondary-foreground: #f8fafc;
+
+  /* Semantic States */
+  --color-success: #2f855a;
+  --color-success-hover: #276749;
+  --color-success-foreground: #f0fdf4;
+
+  --color-warning: #b7791f;
+  --color-warning-hover: #975a16;
+  --color-warning-foreground: #fffbeb;
+
+  --color-destructive: #b83227;
+  --color-destructive-hover: #9b2c2c;
+  --color-destructive-foreground: #fef2f2;
+
+  /* Text */
+  --color-foreground: #f8fafc;
+  --color-muted-foreground: #94a3b8;
 }
 
+/* Global Reset */
 * {
   box-sizing: border-box;
 }
 
-body {
+html, body {
   margin: 0;
   padding: 0;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-
-/* Hide scrollbar but still allow scrolling */
+/* Hide Scrollbar */
 html, body {
-  scrollbar-width: none;   
-  -ms-overflow-style: none; 
-  overflow-y: scroll;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
 }
 
 html::-webkit-scrollbar,
 body::-webkit-scrollbar {
-  display: none; 
+  display: none;
 }
-
