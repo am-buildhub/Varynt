@@ -110,7 +110,7 @@ export default function LandingPage() {
         className="pointer-events-none fixed inset-0 bg-[linear-gradient(to_right,rgba(16,185,129,0.06)_1px,transparent_1px),linear-gradient(to_bottom,rgba(16,185,129,0.06)_1px,transparent_1px)] bg-size-[64px_64px] mask-[radial-gradient(ellipse_85%_75%_at_65%_42%,#000_55%,transparent_100%)]"
       />
 
-      <header className="relative z-30 mx-auto max-w-6xl px-4 pt-5 sm:px-6">
+      <header className="relative z-30 mx-auto max-w-7xl px-4 pt-5 sm:px-6">
         <nav
           aria-label="Primary"
           className="flex items-center justify-between rounded-2xl border border-white/8 bg-[#101917]/80 px-4 py-2.5 shadow-[0_12px_40px_rgba(0,0,0,0.45)] backdrop-blur-xl sm:px-6"
@@ -196,7 +196,7 @@ export default function LandingPage() {
         </nav>
       </header>
 
-      <main className="relative z-10 mx-auto max-w-6xl px-4 pb-20 pt-14 sm:px-6 lg:pt-20">
+      <main className="relative z-10 mx-auto max-w-7xl px-4 pb-20 pt-14 sm:px-6 lg:pt-20">
         <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-6">
             <div className="inline-flex items-center gap-2 rounded-full border border-emerald-500/25 bg-emerald-950/40 px-3.5 py-1.5 text-xs font-medium text-slate-200 shadow-inner">
