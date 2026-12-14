@@ -11,7 +11,6 @@ import {
   TrendingUp,
   ChartPie,
 } from "lucide-react";
-import "../Dashboard.css";
 
 const name = "checkout_v2_instant_refund";
 const columns = [
@@ -36,6 +35,32 @@ const rows = [
     "99.9% (Winning)",
   ],
 ];
+
+/* ---------- shared Tailwind class strings ---------- */
+const card = "min-w-0 rounded-xl border border-border bg-surface p-5 lg:p-6";
+const cardTitle = "flex items-center gap-2 text-base font-semibold text-foreground";
+const btnBase =
+  "inline-flex items-center gap-2 rounded-md border px-3 py-2 text-sm font-medium transition-colors disabled:cursor-default disabled:opacity-60";
+const btnDefault = "border-border text-foreground hover:bg-surface-elevated";
+const btnDanger =
+  "border-destructive/60 text-destructive-light hover:bg-destructive/10";
+const pill = "rounded-full px-2 py-0.5 text-[11px] font-normal";
+const tick = { className: "fill-muted-foreground", fontSize: 10 };
+
+// Control = muted slate, Treatment = green (both from the theme)
+const styles = [
+  {
+    text: "text-muted-foreground",
+    fill: "fill-muted-foreground",
+    stroke: "stroke-muted-foreground",
+  },
+  {
+    text: "text-success-light",
+    fill: "fill-success-light",
+    stroke: "stroke-success-light",
+  },
+];
+
 function exportReport(status) {
   const data = [
     [name, status, "Demo data"],
@@ -52,35 +77,51 @@ function exportReport(status) {
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 }
+
 function Metric({ title, values, secondary = false }) {
+  const valueColor = (i) =>
+    i === 3 && secondary
+      ? "text-warning-light"
+      : i > 1
+        ? "text-success-light"
+        : "text-foreground";
+
   return (
-    <section>
-      <h2>
-        {secondary ? <ChartNoAxesColumn /> : <TrendingUp />}
+    <section className={card}>
+      <h2 className={cardTitle}>
+        {secondary ? (
+          <ChartNoAxesColumn className="size-4" />
+        ) : (
+          <TrendingUp className="size-4" />
+        )}
         {title}
       </h2>
-      <div className="numbers">
+
+      <div className="my-4 flex flex-wrap items-center justify-between gap-2">
         {[
           "Control",
           "Treatment A",
           secondary ? "Lift" : "Relative Lift",
           "P-Value",
         ].map((label, i) => (
-          <div key={label}>
+          <div key={label} className="text-sm">
             {label}
             <strong
-              className={i === 3 && secondary ? "gold" : i > 1 ? "green" : ""}
+              className={`mt-0.5 block text-xl font-semibold tracking-tight lg:text-2xl ${valueColor(i)}`}
             >
               {values[i]}
             </strong>
           </div>
         ))}
       </div>
-      <footer>
+
+      <footer className="border-t border-border pt-3 text-sm">
         {secondary ? (
           "Significant · Welch’s T-Test"
         ) : (
-          <span>Statistically Significant · 99.9% Confidence</span>
+          <span className={`${pill} bg-success/20 text-success-light`}>
+            Statistically Significant · 99.9% Confidence
+          </span>
         )}
       </footer>
     </section>
@@ -92,58 +133,81 @@ const series = [
   [0, 1, 2, 2.9, 3.6, 4.2, 4.9, 5.6, 6.1, 6.5],
   [0, 1.4, 2.7, 3.8, 4.7, 5.6, 6.5, 7.3, 8, 8.5],
 ];
-const colors = ["#829bb8", "#52ba8c"];
+
 function Conversion() {
   const [point, setPoint] = useState(null);
   const x = (i) => 36 + i * 58;
   const y = (v) => 153 - v * 14.4;
+
   return (
-    <section>
-      <div className="between">
-        <h2>Interactive Conversion Rate</h2>
-        <small>
-          {point === null ? "" : point * 2 + "/20 · "}
-          <b>●</b> Control {point !== null && series[0][point] + "%"}　
-          <b className="green">●</b> Treatment A{" "}
-          {point !== null && series[1][point] + "%"}
+    <section className={card}>
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h2 className={cardTitle}>Interactive Conversion Rate</h2>
+        <small className="flex flex-wrap items-center gap-x-3 text-xs">
+          {point !== null && <span>{point * 2}/20</span>}
+          <span>
+            <b className={styles[0].text}>●</b> Control{" "}
+            {point !== null && series[0][point] + "%"}
+          </span>
+          <span>
+            <b className={styles[1].text}>●</b> Treatment A{" "}
+            {point !== null && series[1][point] + "%"}
+          </span>
         </small>
       </div>
+
       <svg
         viewBox="0 0 580 174"
         aria-label="Conversion rate by interval"
         onMouseLeave={() => setPoint(null)}
+        className="mt-3 block w-full"
       >
+        {/* horizontal grid + y labels */}
         {[0, 2.5, 5, 7.5, 10].map((v) => (
           <g key={v}>
-            <path d={"M36 " + y(v) + "H558"} />
-            <text x="30" y={y(v) + 4} textAnchor="end">
+            <path
+              d={"M36 " + y(v) + "H558"}
+              fill="none"
+              strokeDasharray="2 3"
+              className="stroke-border"
+            />
+            <text x="30" y={y(v) + 4} textAnchor="end" {...tick}>
               {v}%
             </text>
           </g>
         ))}
+
+        {/* vertical grid + x labels */}
         {series[0].map((_, i) => (
           <g key={i}>
-            <path d={"M" + x(i) + " 9V153"} />
+            <path
+              d={"M" + x(i) + " 9V153"}
+              fill="none"
+              strokeDasharray="2 3"
+              className="stroke-border"
+            />
             {i > 0 && (
-              <text x={x(i)} y="170">
+              <text x={x(i)} y="170" textAnchor="middle" {...tick}>
                 {i * 2}/20
               </text>
             )}
           </g>
         ))}
+
+        {/* lines, bands and dots */}
         {series.map((s, j) => {
           const points = (scale) =>
             s.map((v, i) => [x(i), y(v * scale)].join(","));
           return (
-            <g key={j} fill={colors[j]}>
+            <g key={j} className={styles[j].fill}>
               <polygon
                 opacity=".14"
                 points={[...points(0.88), ...points(1.12).reverse()].join(" ")}
               />
               <polyline
                 fill="none"
-                stroke={colors[j]}
                 strokeWidth="1.8"
+                className={styles[j].stroke}
                 points={points(1).join(" ")}
               />
               {s.map((v, i) => (
@@ -152,6 +216,8 @@ function Conversion() {
             </g>
           );
         })}
+
+        {/* invisible hover / focus areas */}
         {series[0].map((_, i) => (
           <rect
             key={i}
@@ -179,6 +245,7 @@ function Conversion() {
     </section>
   );
 }
+
 function Lift() {
   const curve = Array.from({ length: 201 }, (_, i) => {
     const v = i / 5 - 10;
@@ -187,53 +254,78 @@ function Lift() {
       153 - 141 * Math.exp(-0.5 * ((v - 14.33) / 4.8) ** 2),
     ].join(",");
   });
+
   return (
-    <section>
-      <h2>Lift Distribution &amp; Confidence Interval</h2>
+    <section className={card}>
+      <h2 className={cardTitle}>Lift Distribution &amp; Confidence Interval</h2>
       <svg
         viewBox="0 0 580 174"
         aria-label="Illustrative lift curve, 95% interval from 10.2 to 18.4 percent"
+        className="mt-3 block w-full"
       >
         {Array.from({ length: 9 }, (_, i) => (
           <g key={i}>
-            <path d={"M" + (14 + i * 69) + " 9V153"} />
-            <text x={14 + i * 69} y="170">
+            <path
+              d={"M" + (14 + i * 69) + " 9V153"}
+              fill="none"
+              strokeDasharray="2 3"
+              className="stroke-border"
+            />
+            <text x={14 + i * 69} y="170" textAnchor="middle" {...tick}>
               {i * 5 - 10}%
             </text>
           </g>
         ))}
-        <polyline points={curve.join(" ")} fill="#42aa8119" stroke="#335565" />
+
+        <polyline
+          points={curve.join(" ")}
+          className="fill-success-light/10 stroke-success-light/40"
+        />
+
         <text
           x="350"
           y="48"
-          style={{ fill: colors[1], fontSize: 15, fontWeight: 700 }}
+          textAnchor="middle"
+          fontSize="15"
+          fontWeight="700"
+          className="fill-success-light"
         >
           +14.33% lift
         </text>
-        <text x="350" y="65">
+        <text x="350" y="65" textAnchor="middle" {...tick}>
           [95% CI: +10.2% to +18.4%]
         </text>
+
         <line
           x1="293"
           x2="406"
           y1="85"
           y2="85"
-          stroke={colors[1]}
           strokeWidth="2"
+          className="stroke-success-light"
         />
-        {[293, 406].map((x) => (
-          <line key={x} x1={x} x2={x} y1="78" y2="92" stroke={colors[1]} />
+        {[293, 406].map((cx) => (
+          <line
+            key={cx}
+            x1={cx}
+            x2={cx}
+            y1="78"
+            y2="92"
+            className="stroke-success-light"
+          />
         ))}
-        <circle cx="350" cy="85" r="5" fill={colors[1]} />
+        <circle cx="350" cy="85" r="5" className="fill-success-light" />
       </svg>
     </section>
   );
 }
+
 export default function Dashboard() {
   const [status, setStatus] = useState("Live Running");
   const [time, setTime] = useState("");
   const paused = status === "Paused",
     promoted = status === "Promoted";
+
   const meta = [
     [
       FlaskConical,
@@ -261,48 +353,82 @@ export default function Dashboard() {
       "Control: 124,050 · Treatment A: 124,052",
     ],
   ];
+
   return (
-    <main className="varynt">
-      <header className="between">
+    <main className="mx-auto grid min-h-screen max-w-[1800px] grid-cols-1 gap-5 bg-background p-4 font-sans text-sm text-muted-foreground lg:gap-6 lg:p-6">
+      {/* Header */}
+      <header className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1>
-            Experimentation Analytics{" "}
-            <span className={paused ? "gold" : ""} aria-live="polite">
+          <h1 className="mb-1 flex flex-wrap items-center gap-2 text-2xl font-bold leading-tight tracking-tight text-foreground">
+            Experimentation Analytics
+            <span
+              aria-live="polite"
+              className={`${pill} ${
+                paused
+                  ? "bg-warning/20 text-warning-light"
+                  : "bg-success/20 text-success-light"
+              }`}
+            >
               ● {status}
             </span>
           </h1>
-          Experimentation　›　{name}　›　Analytics
+          <nav className="flex flex-wrap items-center gap-2 text-sm">
+            <span>Experimentation</span>
+            <span>›</span>
+            <span>{name}</span>
+            <span>›</span>
+            <span>Analytics</span>
+          </nav>
         </div>
-        <div className="actions">
-          <button onClick={() => exportReport(status)}>
-            <Download />
+
+        <div className="flex flex-wrap items-center gap-2">
+          <button className={`${btnBase} ${btnDefault}`} onClick={() => exportReport(status)}>
+            <Download className="size-4" />
             Export Report
           </button>
-          <button onClick={() => setTime(new Date().toLocaleTimeString())}>
-            <RefreshCw />
+          <button
+            className={`${btnBase} ${btnDefault}`}
+            onClick={() => setTime(new Date().toLocaleTimeString())}
+          >
+            <RefreshCw className="size-4" />
             Refresh Data
           </button>
           {!promoted && (
             <button
-              className="pause"
+              className={`${btnBase} ${btnDanger}`}
               onClick={() => setStatus(paused ? "Live Running" : "Paused")}
             >
-              {paused ? <Play /> : <Pause />}
+              {paused ? <Play className="size-4" /> : <Pause className="size-4" />}
               {paused ? "Resume" : "Pause"} Experiment
             </button>
           )}
         </div>
       </header>
-      <section className="meta">
-        {meta.map(([Icon, label, value, note]) => (
-          <div key={label}>
-            <Icon /> {label}
-            <strong>{value}</strong>
-            <small>{note}</small>
-          </div>
-        ))}
+
+      {/* Meta: 4 columns on large screens */}
+      <section className={card}>
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {meta.map(([Icon, label, value, note], i) => (
+            <div key={label} className="min-w-0">
+              <div className="flex items-center gap-1.5">
+                <Icon className={`size-4 ${i === 0 ? "text-success-light" : ""}`} />
+                {label}
+              </div>
+              <strong
+                className={`my-1 block break-words font-semibold text-foreground ${
+                  i === 0 || i === 3 ? "text-lg" : "text-base"
+                }`}
+              >
+                {value}
+              </strong>
+              <small className="text-xs">{note}</small>
+            </div>
+          ))}
+        </div>
       </section>
-      <div className="metrics">
+
+      {/* Metrics: 3 columns on large screens */}
+      <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3 lg:gap-6">
         <Metric
           title="Primary Metric: Checkout Conversion Rate"
           values={["3.42%", "3.91%", "↑ +14.33%", "p < 0.001"]}
@@ -312,37 +438,59 @@ export default function Dashboard() {
           title="Secondary Metric: Average Order Value ($)"
           values={["$84.50", "$89.20", "+5.56%", "p = 0.024"]}
         />
-        <section>
-          <h2>
-            <ChartPie />
+
+        <section className={`${card} md:col-span-2 lg:col-span-1`}>
+          <h2 className={cardTitle}>
+            <ChartPie className="size-4" />
             Exposure Distribution
           </h2>
-          <div className="bar" />
-          <div className="between">
+
+          <div className="mb-1 mt-4 flex h-2 overflow-hidden rounded-full">
+            <div className="bg-success" style={{ width: "50.02%" }} />
+            <div className="flex-1 bg-surface-elevated" />
+          </div>
+
+          <div className="flex items-center justify-between gap-2">
             <div>
-              <strong>50.02%</strong>Treatment A
+              <strong className="block text-base font-semibold text-foreground">
+                50.02%
+              </strong>
+              Treatment A
             </div>
-            <div style={{ textAlign: "right" }}>
-              <strong>49.98%</strong>Control
+            <div className="text-right">
+              <strong className="block text-base font-semibold text-foreground">
+                49.98%
+              </strong>
+              Control
             </div>
           </div>
-          <footer>
+
+          <footer className="mt-3 border-t border-border pt-3 text-sm">
             10,000 basis points bucketing check · Uniform distribution
           </footer>
         </section>
       </div>
-      <div className="charts">
+
+      {/* Charts */}
+      <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:gap-6">
         <Conversion />
         <Lift />
       </div>
-      <section>
-        <h2>Breakdown of Variations</h2>
-        <div style={{ overflowX: "auto" }}>
-          <table>
+
+      {/* Table */}
+      <section className={card}>
+        <h2 className={cardTitle}>Breakdown of Variations</h2>
+        <div className="overflow-x-auto">
+          <table className="mt-4 w-full border-collapse whitespace-nowrap text-sm text-foreground">
             <thead>
               <tr>
                 {columns.map((c) => (
-                  <th key={c}>{c}</th>
+                  <th
+                    key={c}
+                    className="border-b border-border bg-surface-elevated p-3 text-left font-medium"
+                  >
+                    {c}
+                  </th>
                 ))}
               </tr>
             </thead>
@@ -350,17 +498,24 @@ export default function Dashboard() {
               {rows.map((row, i) => (
                 <tr key={i}>
                   {row.map((v, j) => (
-                    <td key={j} className={i && j > 3 ? "green" : ""}>
+                    <td
+                      key={j}
+                      className={`border-b border-border p-3 text-left ${
+                        i && j > 3 ? "text-success-light" : ""
+                      }`}
+                    >
                       {v}
                     </td>
                   ))}
-                  <td>
+                  <td className="border-b border-border p-3 text-left">
                     {i === 0 ? (
-                      <span className="base">Baseline</span>
+                      <span className={`${pill} bg-surface-elevated text-foreground`}>
+                        Baseline
+                      </span>
                     ) : (
                       <button
                         disabled={promoted || paused}
-                        className="promote"
+                        className="rounded-md bg-success px-3 py-1.5 text-sm font-medium text-success-foreground transition-colors hover:bg-success-hover disabled:cursor-default disabled:opacity-60"
                         onClick={() => {
                           if (
                             window.confirm(
@@ -380,7 +535,8 @@ export default function Dashboard() {
           </table>
         </div>
       </section>
-      <small aria-live="polite">
+
+      <small aria-live="polite" className="text-xs">
         VarynT · Demo data · Illustrative charts and statistics{" "}
         {time && " · Snapshot checked at " + time + " · No new events"}{" "}
         {promoted && " · Future traffic goes to Treatment A. Reload to reset."}

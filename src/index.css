@@ -36,6 +36,10 @@
   /* Text */
   --color-foreground: #f8fafc;
   --color-muted-foreground: #94a3b8;
+
+  --color-success-light: #59c796;
+--color-warning-light: #efb357;
+--color-destructive-light: #ff8976;
 }
 
 /* Global Reset */
