@@ -1,4 +1,3 @@
-// src/pages/Login.jsx
 import { Link, useNavigate } from "react-router";
 import { loginSchema } from "../utils/validation";
 import AuthForm from "../components/common/AuthForm";

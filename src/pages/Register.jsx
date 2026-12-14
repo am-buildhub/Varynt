@@ -1,4 +1,3 @@
-// src/pages/Register.jsx
 import { Link, useNavigate } from "react-router";
 import { registerSchema } from "../utils/validation";
 import AuthForm from "../components/common/AuthForm";
@@ -37,7 +36,6 @@ const Register = () => {
 
   const handleRegister = async (values, { setStatus }) => {
     setStatus(null);
-    // eslint-disable-next-line no-unused-vars
     const { confirmPassword, acceptTerms, ...payload } = values;
     const data = { success: true, ...payload };
     console.log("register success", data);

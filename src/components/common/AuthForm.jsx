@@ -22,7 +22,6 @@ const AuthForm = ({
     >
       {({ isSubmitting, status, errors, touched }) => (
         <Form noValidate className="space-y-5">
-          {/* API error shows here later */}
           {status?.error && (
             <div className="rounded-lg border border-destructive/40 bg-destructive/10 px-3 py-2 text-sm text-destructive-light">
               {status.error}

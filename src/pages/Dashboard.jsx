@@ -36,7 +36,6 @@ const rows = [
   ],
 ];
 
-/* ---------- shared Tailwind class strings ---------- */
 const card = "min-w-0 rounded-xl border border-border bg-surface p-5 lg:p-6";
 const cardTitle = "flex items-center gap-2 text-base font-semibold text-foreground";
 const btnBase =
@@ -47,7 +46,6 @@ const btnDanger =
 const pill = "rounded-full px-2 py-0.5 text-[11px] font-normal";
 const tick = { className: "fill-muted-foreground", fontSize: 10 };
 
-// Control = muted slate, Treatment = green (both from the theme)
 const styles = [
   {
     text: "text-muted-foreground",
@@ -128,7 +126,6 @@ function Metric({ title, values, secondary = false }) {
   );
 }
 
-// Illustrative interval rates and shaded bands from the design.
 const series = [
   [0, 1, 2, 2.9, 3.6, 4.2, 4.9, 5.6, 6.1, 6.5],
   [0, 1.4, 2.7, 3.8, 4.7, 5.6, 6.5, 7.3, 8, 8.5],
@@ -162,7 +159,6 @@ function Conversion() {
         onMouseLeave={() => setPoint(null)}
         className="mt-3 block w-full"
       >
-        {/* horizontal grid + y labels */}
         {[0, 2.5, 5, 7.5, 10].map((v) => (
           <g key={v}>
             <path
@@ -177,7 +173,6 @@ function Conversion() {
           </g>
         ))}
 
-        {/* vertical grid + x labels */}
         {series[0].map((_, i) => (
           <g key={i}>
             <path
@@ -194,7 +189,6 @@ function Conversion() {
           </g>
         ))}
 
-        {/* lines, bands and dots */}
         {series.map((s, j) => {
           const points = (scale) =>
             s.map((v, i) => [x(i), y(v * scale)].join(","));
@@ -217,7 +211,6 @@ function Conversion() {
           );
         })}
 
-        {/* invisible hover / focus areas */}
         {series[0].map((_, i) => (
           <rect
             key={i}
@@ -405,7 +398,6 @@ export default function Dashboard() {
         </div>
       </header>
 
-      {/* Meta: 4 columns on large screens */}
       <section className={card}>
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {meta.map(([Icon, label, value, note], i) => (
@@ -427,7 +419,6 @@ export default function Dashboard() {
         </div>
       </section>
 
-      {/* Metrics: 3 columns on large screens */}
       <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3 lg:gap-6">
         <Metric
           title="Primary Metric: Checkout Conversion Rate"
@@ -471,13 +462,11 @@ export default function Dashboard() {
         </section>
       </div>
 
-      {/* Charts */}
       <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:gap-6">
         <Conversion />
         <Lift />
       </div>
 
-      {/* Table */}
       <section className={card}>
         <h2 className={cardTitle}>Breakdown of Variations</h2>
         <div className="overflow-x-auto">

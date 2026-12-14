@@ -8,7 +8,6 @@ const banners = {
   "/register": registerBanner,
 };
 
-// Shown only on the register page
 const Stepper = () => (
   <div className="flex items-center gap-3 overflow-x-auto whitespace-nowrap border-b border-border px-5 py-3 text-sm">
     <span className="flex items-center gap-2 rounded-lg bg-success/15 px-3 py-1.5 font-medium text-foreground">
@@ -29,7 +28,6 @@ const AuthLayout = () => {
   const banner = banners[pathname] || loginBanner;
   const isRegister = pathname === "/register";
 
-  // Register only: tighter spacing so the page does not scroll
   const compact = isRegister
     ? "[&_form]:space-y-3 [&_form_.grid]:gap-3 [&_input:not([type='checkbox'])]:py-2"
     : "";
@@ -41,7 +39,6 @@ const AuthLayout = () => {
           isRegister ? "py-4" : "py-6"
         }`}
       >
-        {/* Header: logo */}
         <div className="flex items-center gap-3">
           <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-border bg-surface-elevated">
             <svg width="24" height="24" viewBox="0 0 48 48" fill="none">
@@ -56,9 +53,7 @@ const AuthLayout = () => {
           </div>
         </div>
 
-        {/* Two equal cards */}
         <div className="grid gap-12 lg:grid-cols-2">
-          {/* Left card: (stepper) + form */}
           <div
             className={`flex flex-col overflow-hidden rounded-2xl border border-border bg-surface shadow-xl shadow-black/20
               [&_input:not([type='checkbox'])]:bg-background/50
@@ -76,18 +71,15 @@ const AuthLayout = () => {
             </div>
           </div>
 
-          {/* Right card: banner image (hidden on mobile/tablet) */}
           <div className="relative hidden overflow-hidden rounded-2xl border border-border bg-surface shadow-xl shadow-black/20 lg:block">
             {isRegister ? (
               <>
-                {/* Blurred copy fills any empty space so edges blend in */}
                 <img
                   src={banner}
                   alt=""
                   aria-hidden="true"
                   className="absolute inset-0 h-full w-full scale-125 object-cover opacity-70 blur-2xl"
                 />
-                {/* Full banner, never cropped */}
                 <img
                   src={banner}
                   alt="VarynT platform"
